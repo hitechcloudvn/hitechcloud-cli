@@ -1,0 +1,56 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Test
+        run: go test ./...
+      - name: Build archives
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          VERSION="${TAG#v}"
+          COMMIT="$(git rev-parse --short HEAD)"
+          DATE="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          PKG=github.com/hitechcloudvn/hitechcloud-cli/internal/version
+          LDFLAGS="-s -w -X ${PKG}.Version=${TAG} -X ${PKG}.Commit=${COMMIT} -X ${PKG}.Date=${DATE}"
+          mkdir -p dist
+          for target in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64 windows/arm64; do
+            GOOS="${target%/*}"; GOARCH="${target#*/}"
+            NAME="hitechcloud_${VERSION}_${GOOS}_${GOARCH}"
+            WORK="build/${NAME}"
+            mkdir -p "$WORK"
+            BIN=hitechcloud; [ "$GOOS" = windows ] && BIN=hitechcloud.exe
+            CGO_ENABLED=0 GOOS="$GOOS" GOARCH="$GOARCH" \
+              go build -trimpath -ldflags "$LDFLAGS" -o "$WORK/$BIN" ./cmd/hitechcloud
+            cp README.md README.vi.md LICENSE CHANGELOG.md "$WORK/"
+            if [ "$GOOS" = windows ]; then
+              (cd build && zip -qr "../dist/${NAME}.zip" "$NAME")
+            else
+              tar -C build -czf "dist/${NAME}.tar.gz" "$NAME"
+            fi
+          done
+          (cd dist && sha256sum * > checksums.txt)
+          cat dist/checksums.txt
+      - name: Smoke test linux/amd64 binary
+        run: |
+          tar -xzf dist/hitechcloud_*_linux_amd64.tar.gz -C build/
+          ./build/hitechcloud_*_linux_amd64/hitechcloud version
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" dist/* --title "$TAG" --generate-notes --verify-tag

@@ -1,0 +1,16 @@
+version: "2"
+linters:
+  enable:
+    - misspell
+    - unconvert
+    - gocritic
+  settings:
+    errcheck:
+      # Writes to stdout/stderr are best effort in a CLI.
+      exclude-functions:
+        - fmt.Fprint
+        - fmt.Fprintf
+        - fmt.Fprintln
+formatters:
+  enable:
+    - gofmt

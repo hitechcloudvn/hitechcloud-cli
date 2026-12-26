@@ -1,0 +1,7 @@
+/dist/
+/hitechcloud
+/hitechcloud.exe
+*.test
+*.out
+coverage.*
+.DS_Store
