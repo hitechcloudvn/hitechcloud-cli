@@ -39,6 +39,11 @@ func fakeAPI(t *testing.T) *httptest.Server {
 			_, _ = w.Write([]byte(`{"client":{"id":"42","firstname":"Test","lastname":"User","email":"test@example.com","phonenumber":"000"}}`))
 		case "GET /service":
 			_, _ = w.Write([]byte(`{"services":[{"id":"7","domain":"vps.example","name":"Cloud VPS","status":"Active","next_due":"2027-01-01","total":"100000","billingcycle":"Monthly"}]}`))
+		case "POST /domain/lookup":
+			if r.URL.Query().Get("name") != "free.example" {
+				t.Errorf("lookup name = %q", r.URL.Query().Get("name"))
+			}
+			_, _ = w.Write([]byte(`{"available":true,"name":"free.example","periods":[{"period":"1","register":"100","renew":"100","transfer":"100"}]}`))
 		case "PUT /domain/9/ns":
 			_, _ = w.Write([]byte(`{"success":true}`))
 		default:
@@ -308,5 +313,19 @@ func TestVersionAndCompletion(t *testing.T) {
 		if r := run("", "completion", sh); r.code != 0 || len(r.out) < 100 {
 			t.Fatalf("completion %s: code %d", sh, r.code)
 		}
+	}
+}
+
+func TestDomainsCheck(t *testing.T) {
+	setup(t)
+	srv := fakeAPI(t)
+	t.Setenv(EnvToken, pat)
+	t.Setenv(EnvAPIURL, srv.URL)
+	r := run("", "domains", "check", "free.example")
+	if r.code != 0 || !strings.Contains(r.out, "available: yes") || !strings.Contains(r.out, "REGISTER") {
+		t.Fatalf("%+v", r)
+	}
+	if r := run("", "domains", "check", "free.example", "-q"); r.out != "yes\n" {
+		t.Fatalf("quiet: %+v", r)
 	}
 }

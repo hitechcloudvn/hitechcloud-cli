@@ -148,12 +148,56 @@ func (a *App) domainsCommand() *cobra.Command {
 			output.Col("auto renew", "autorenew", "auto_renew"),
 		}),
 		a.getCommand("get <id|name>", "Show a domain by ID or name", domainPath),
-		a.getCommand("check <name>", "Check whether a domain name is available", func(n string) string {
-			return "/domain/availability/" + seg(n)
-		}),
+		a.domainCheckCommand(),
 		a.nsCommand(),
 	)
 	return cmd
+}
+
+func (a *App) domainCheckCommand() *cobra.Command {
+	return &cobra.Command{
+		Use:     "check <name>",
+		Short:   "Check whether a domain name is available, with prices per period",
+		Example: "  hitechcloud domains check example.vn",
+		Args:    cobra.ExactArgs(1),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			c, err := a.client()
+			if err != nil {
+				return err
+			}
+			name := strings.ToLower(strings.TrimSpace(args[0]))
+			// POST /domain/lookup is a read-only lookup despite the method.
+			v, err := c.Call(ctxFor(cmd), api.Request{
+				Method: http.MethodPost, Path: "/domain/lookup",
+				Query: url.Values{"name": {name}}, Body: map[string]string{"name": name},
+			})
+			if err != nil {
+				return err
+			}
+			m, _ := v.(map[string]any)
+			if a.format != output.Table || m == nil {
+				return a.printer().Auto(v)
+			}
+			avail := "no"
+			if b, _ := m["available"].(bool); b {
+				avail = "yes"
+			}
+			if a.quiet {
+				fmt.Fprintln(a.Out, avail)
+				return nil
+			}
+			fmt.Fprintf(a.Out, "%s available: %s\n", output.Cell(m["name"]), avail)
+			rows := output.ExtractList(m, "periods")
+			if len(rows) == 0 {
+				return nil
+			}
+			fmt.Fprintln(a.Out)
+			return a.printer().List(rows, []output.Column{
+				output.Col("years", "period"), output.Col("register", "register"),
+				output.Col("renew", "renew"), output.Col("transfer", "transfer"),
+			}, v)
+		},
+	}
 }
 
 func (a *App) nsCommand() *cobra.Command {
