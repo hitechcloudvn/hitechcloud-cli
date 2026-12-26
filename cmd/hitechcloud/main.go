@@ -1,8 +1,12 @@
 // Command hitechcloud is the HiTechCloud command-line client.
 package main
 
-import "fmt"
+import (
+	"os"
+
+	"github.com/hitechcloudvn/hitechcloud-cli/internal/cli"
+)
 
 func main() {
-	fmt.Println("hitechcloud: initial scaffold; see https://developers.hitechcloud.vn/cli")
+	os.Exit(cli.Main(os.Args[1:], os.Stdin, os.Stdout, os.Stderr))
 }
