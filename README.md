@@ -135,7 +135,7 @@ in the profile, then production. The `/api` prefix is part of the base URL.
 | `balance` | account balance and credit |
 | `api <METHOD> <path> [--data JSON\|@file\|-] [--query k=v]` | raw User API call |
 | `mcp config <client>`, `mcp install <client>` | connect AI assistants (see below) |
-| `ai models`, `ai chat` | HiTechCloud AI Hub (being rolled out) |
+| `ai models`, `ai chat` | HiTechCloud AI Hub models (AI Gateway) |
 | `completion bash\|zsh\|fish\|powershell` | shell completion script |
 | `version` | version information |
 
@@ -213,12 +213,11 @@ refuses files with comments (JSONC). Use `--file` to target another file (for ex
 workspace `.vscode/mcp.json`). Actions that cost money or destroy data always require the
 assistant to ask you first. See <https://developers.hitechcloud.vn/ket-noi-mcp>.
 
-## HiTechCloud AI Hub (being rolled out)
+## HiTechCloud AI Hub
 
 `hitechcloud ai` calls the OpenAI-compatible model API of
 [HiTechCloud AI Hub](https://developers.hitechcloud.vn/ai-hub)
-(`https://ai-mcpgw.hitechcloud.vn/v1`). The service is still being rolled out, so these
-commands may report that it is not reachable yet.
+(`https://ai-hub.hitechcloud.vn/gateway/v1`). Create the `sk-...` key in AI Hub → AI Gateway → API keys.
 
 ```bash
 export HITECHCLOUD_AI_KEY=...          # create a key at https://ai-hub.hitechcloud.vn

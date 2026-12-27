@@ -1,5 +1,5 @@
 // Package aihub talks to the OpenAI-compatible model API of HiTechCloud AI
-// Hub. The service is being rolled out; errors are reported in plain words.
+// Hub (AI Gateway). Errors are reported in plain words.
 package aihub
 
 import (
@@ -18,7 +18,7 @@ import (
 )
 
 // DefaultBaseURL is the model API endpoint.
-const DefaultBaseURL = "https://ai-mcpgw.hitechcloud.vn/v1"
+const DefaultBaseURL = "https://ai-hub.hitechcloud.vn/gateway/v1"
 
 // HubURL is where customers create API keys.
 const HubURL = "https://ai-hub.hitechcloud.vn"
@@ -43,7 +43,7 @@ type UnavailableError struct {
 }
 
 func (e *UnavailableError) Error() string {
-	return "HiTechCloud AI Hub is not reachable (" + e.Detail + "). The model API is still being rolled out; " +
+	return "HiTechCloud AI Hub is not reachable (" + e.Detail + "). The service may be under maintenance; " +
 		"check " + HubURL + " and https://hitechcloud.vn/trang-thai-dich-vu/ and try again later"
 }
 

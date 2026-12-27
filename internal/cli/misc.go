@@ -244,9 +244,8 @@ func (a *App) aiCommand() *cobra.Command {
 	var base string
 	cmd := &cobra.Command{
 		Use:   "ai",
-		Short: "Use HiTechCloud AI Hub models (being rolled out)",
+		Short: "Use HiTechCloud AI Hub models (AI Gateway)",
 		Long: "Call the OpenAI-compatible model API of HiTechCloud AI Hub.\n\n" +
-			"NOTE: AI Hub is being rolled out and may not be reachable yet.\n" +
 			"Create an API key at " + aihub.HubURL + " and export " + EnvAIKey + ".\n" +
 			"Docs: https://developers.hitechcloud.vn/ai-hub",
 	}

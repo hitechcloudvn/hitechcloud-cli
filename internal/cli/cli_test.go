@@ -294,7 +294,7 @@ func TestAIUnavailableIsFriendly(t *testing.T) {
 	defer srv.Close()
 	t.Setenv(EnvAIKey, "test-key")
 	r := run("", "ai", "models", "--ai-url", srv.URL)
-	if r.code != ExitNetwork || !strings.Contains(r.err, "being rolled out") {
+	if r.code != ExitNetwork || !strings.Contains(r.err, "under maintenance") {
 		t.Fatalf("%+v", r)
 	}
 	t.Setenv(EnvAIKey, "")
