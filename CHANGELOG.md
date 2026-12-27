@@ -6,6 +6,15 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-27
+
+### Changed
+
+- README: the OTE environment section lists the simulated calls (`/details`, `/balance`, `/category`,
+  `/order`, `/domain/order`, `/certificate/*`, VM power and suspend); related projects add the Terraform
+  provider v1.3.1 (signed releases) and HiTechCloud Panel, whose server command `hitechcloudcli` is a
+  different tool; download examples use 0.3.0. Agent Skills for the CLI: hitechcloud-skills v0.3.0.
+
 ## [0.2.2] - 2026-12-27
 
 ### Changed
@@ -61,7 +70,8 @@ All notable changes to this project are documented here. The format follows
 - Shell completion for bash, zsh, fish and PowerShell.
 - Release builds for Linux, macOS and Windows on amd64 and arm64 with SHA-256 checksums.
 
-[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-cli/compare/v0.2.2...HEAD
+[Unreleased]: https://github.com/hitechcloudvn/hitechcloud-cli/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/hitechcloudvn/hitechcloud-cli/compare/v0.2.2...v0.3.0
 [0.2.2]: https://github.com/hitechcloudvn/hitechcloud-cli/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/hitechcloudvn/hitechcloud-cli/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/hitechcloudvn/hitechcloud-cli/compare/v0.1.0...v0.2.0
