@@ -10,6 +10,9 @@ import (
 
 func TestRenderEveryClient(t *testing.T) {
 	for _, c := range Clients {
+		if TokenRequired(c) {
+			continue // covered by TestTokenRequiredAndUnsupported
+		}
 		s, err := Render(c, Options{})
 		if err != nil {
 			t.Fatalf("%s: %v", c, err)
@@ -37,6 +40,9 @@ func TestRenderClaudeCode(t *testing.T) {
 
 func TestRenderTokenEnvNeverContainsSecret(t *testing.T) {
 	for _, c := range Clients {
+		if c == Zed {
+			continue // refuses tokens, see TestTokenRequiredAndUnsupported
+		}
 		s, err := Render(c, Options{TokenEnv: "MY_TOKEN", TokenValue: "hbuat_secret"})
 		if err != nil {
 			t.Fatal(err)

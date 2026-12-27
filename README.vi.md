@@ -206,6 +206,17 @@ hitechcloud mcp install vscode        # hỏi trước, sao lưu tệp cũ
 | `windsurf` | đoạn `mcp_config.json` | `~/.codeium/windsurf/mcp_config.json` |
 | `codex` | mục `config.toml` | `~/.codex/config.toml` (hoặc `$CODEX_HOME`) |
 | `chatgpt` | các bước Connectors | cấu hình trên giao diện ChatGPT |
+| `gemini` | đoạn `settings.json`, rồi `/mcp auth` | `~/.gemini/settings.json` |
+| `antigravity` | đoạn `mcp_config.json` | `~/.gemini/config/mcp_config.json` (token ghi trong tệp, 0600) |
+| `copilot-cli` | lệnh `copilot mcp add ...` | `~/.copilot/mcp-config.json` (hoặc `$COPILOT_HOME`; token ghi trong tệp, 0600) |
+| `devin` | đoạn cho Devin Desktop (trước là Windsurf) / Devin CLI | `~/.config/devin/mcp_config.json` (Windows `%APPDATA%\devin`) |
+| `cline` | đoạn `cline_mcp_settings.json` | `~/.cline/data/settings/cline_mcp_settings.json` (token ghi trong tệp, 0600) |
+| `roo` | đoạn `mcp.json` của Roo Code (cần `--token-env`) | `globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json` của VS Code |
+| `continue` | khối YAML Continue (cần `--token-env`) | `~/.continue/mcpServers/hitechcloud.yaml` (token đặt trong `~/.continue/.env`) |
+| `zed` | đoạn `context_servers` (chỉ OAuth) | `~/.config/zed/settings.json` (Windows `%APPDATA%\Zed`) |
+| `kiro` | đoạn `mcp.json` có `oauthScopes` chỉ đọc | `~/.kiro/settings/mcp.json` |
+| `amazon-q` | đoạn `mcp.json` của Amazon Q Developer IDE | `~/.aws/amazonq/mcp.json` (token ghi trong tệp, 0600) |
+| `visual-studio` | đoạn `.mcp.json` cho Visual Studio 2022 17.14+ / 2026 | `%USERPROFILE%\.mcp.json` (token ghi trong tệp, không commit) |
 
 `mcp install` giữ nguyên cấu hình sẵn có, sao lưu tệp cũ (kèm thời điểm) ngay cạnh tệp, và từ
 chối tệp có chú thích (JSONC). Dùng `--file` để ghi vào tệp khác (ví dụ `.vscode/mcp.json` của

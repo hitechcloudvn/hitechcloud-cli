@@ -207,6 +207,17 @@ hitechcloud mcp install vscode        # asks first, backs up the old file
 | `windsurf` | `mcp_config.json` snippet | `~/.codeium/windsurf/mcp_config.json` |
 | `codex` | `config.toml` section | `~/.codex/config.toml` (or `$CODEX_HOME`) |
 | `chatgpt` | Connectors steps | configured in the ChatGPT UI |
+| `gemini` | `settings.json` snippet, then `/mcp auth` | `~/.gemini/settings.json` |
+| `antigravity` | `mcp_config.json` snippet | `~/.gemini/config/mcp_config.json` (token stored in the file, 0600) |
+| `copilot-cli` | `copilot mcp add ...` command | `~/.copilot/mcp-config.json` (or `$COPILOT_HOME`; token stored, 0600) |
+| `devin` | Devin Desktop (formerly Windsurf) / Devin CLI snippet | `~/.config/devin/mcp_config.json` (Windows `%APPDATA%\devin`) |
+| `cline` | `cline_mcp_settings.json` snippet | `~/.cline/data/settings/cline_mcp_settings.json` (token stored, 0600) |
+| `roo` | Roo Code `mcp.json` snippet (needs `--token-env`) | VS Code `globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json` |
+| `continue` | Continue YAML block (needs `--token-env`) | `~/.continue/mcpServers/hitechcloud.yaml` (token goes in `~/.continue/.env`) |
+| `zed` | `context_servers` snippet (OAuth only) | `~/.config/zed/settings.json` (Windows `%APPDATA%\Zed`) |
+| `kiro` | `mcp.json` snippet with read-only `oauthScopes` | `~/.kiro/settings/mcp.json` |
+| `amazon-q` | Amazon Q Developer IDE `mcp.json` snippet | `~/.aws/amazonq/mcp.json` (token stored, 0600) |
+| `visual-studio` | Visual Studio 2022 17.14+ / 2026 `.mcp.json` snippet | `%USERPROFILE%\.mcp.json` (token stored, keep it out of source control) |
 
 `mcp install` keeps existing settings, writes a timestamped backup next to the file and
 refuses files with comments (JSONC). Use `--file` to target another file (for example a

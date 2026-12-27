@@ -112,8 +112,9 @@ func (a *App) mcpCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "mcp",
 		Short: "Connect AI assistants to the HiTechCloud MCP server",
-		Long: "Generate or install configuration that connects AI assistants (Claude, ChatGPT, Cursor,\n" +
-			"VS Code, Windsurf, Codex) to the HiTechCloud customer MCP server at\n" +
+		Long: "Generate or install configuration that connects AI assistants (Claude, ChatGPT, Codex,\n" +
+			"Cursor, VS Code, Windsurf/Devin, Gemini CLI, Antigravity, GitHub Copilot CLI, Cline, Roo Code,\n" +
+			"Continue, Zed, Kiro, Amazon Q, Visual Studio) to the HiTechCloud customer MCP server at\n" +
 			mcpconfig.DefaultURL + ".\n\n" +
 			"Without --token-env the assistant signs you in with HiTechCloud ID (OAuth). With\n" +
 			"--token-env NAME it sends the personal access token stored in that environment variable.\n" +
@@ -162,7 +163,10 @@ func (a *App) mcpCommand() *cobra.Command {
 		Short: "Write the configuration into the client's config file",
 		Long: "Add the HiTechCloud server to the standard user-level config file of a client\n" +
 			"(" + clients + "). Existing settings are kept and the old file is backed up next to it.\n" +
-			"ChatGPT, and Claude Desktop without --token-env, are configured in their UI instead.",
+			"ChatGPT, and Claude Desktop without --token-env, are configured in their UI instead.\n" +
+			"Roo Code and Continue need --token-env. Antigravity, Copilot CLI, Cline and Amazon Q cannot\n" +
+			"read environment variables (nor can Visual Studio), so with --token-env the token itself is\n" +
+			"written (file mode 0600).",
 		Example:           "  hitechcloud mcp install cursor\n  hitechcloud mcp install vscode --token-env HITECHCLOUD_TOKEN --yes",
 		Args:              cobra.ExactArgs(1),
 		ValidArgsFunction: complete,
@@ -172,7 +176,7 @@ func (a *App) mcpCommand() *cobra.Command {
 				return &UsageError{Err: fmt.Errorf("unknown client %q (supported: %s)", client, clients)}
 			}
 			opts := o
-			if client == mcpconfig.ClaudeDesktop && opts.TokenEnv != "" {
+			if mcpconfig.NeedsTokenValue(client) && opts.TokenEnv != "" {
 				opts.TokenValue = a.Getenv(opts.TokenEnv)
 			}
 			return a.installMCP(client, file, yes, opts)
@@ -229,6 +233,9 @@ func (a *App) installMCP(client, file string, yes bool, o mcpconfig.Options) err
 	a.infof("Added %q to %s. Restart the client to load it.\n", nameOr(o.Name), file)
 	if o.TokenEnv == "" && client != mcpconfig.ClaudeDesktop {
 		a.infof("The client will ask you to sign in with HiTechCloud ID on first use.\n")
+	}
+	if client == mcpconfig.Continue {
+		a.infof("Add %s=<your token> to ~/.continue/.env so Continue can read it.\n", o.TokenEnv)
 	}
 	return nil
 }
