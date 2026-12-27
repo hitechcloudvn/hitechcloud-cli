@@ -218,6 +218,7 @@ hitechcloud mcp install vscode        # asks first, backs up the old file
 | `kiro` | `mcp.json` snippet with read-only `oauthScopes` | `~/.kiro/settings/mcp.json` |
 | `amazon-q` | Amazon Q Developer IDE `mcp.json` snippet | `~/.aws/amazonq/mcp.json` (token stored, 0600) |
 | `visual-studio` | Visual Studio 2022 17.14+ / 2026 `.mcp.json` snippet | `%USERPROFILE%\.mcp.json` (token stored, keep it out of source control) |
+| `junie` | JetBrains Junie / AI Assistant `mcp.json` snippet | `~/.junie/mcp/mcp.json` (token stored, 0600) |
 
 `mcp install` keeps existing settings, writes a timestamped backup next to the file and
 refuses files with comments (JSONC). Use `--file` to target another file (for example a

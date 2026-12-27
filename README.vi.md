@@ -217,6 +217,7 @@ hitechcloud mcp install vscode        # hỏi trước, sao lưu tệp cũ
 | `kiro` | đoạn `mcp.json` có `oauthScopes` chỉ đọc | `~/.kiro/settings/mcp.json` |
 | `amazon-q` | đoạn `mcp.json` của Amazon Q Developer IDE | `~/.aws/amazonq/mcp.json` (token ghi trong tệp, 0600) |
 | `visual-studio` | đoạn `.mcp.json` cho Visual Studio 2022 17.14+ / 2026 | `%USERPROFILE%\.mcp.json` (token ghi trong tệp, không commit) |
+| `junie` | đoạn `mcp.json` cho JetBrains Junie / AI Assistant | `~/.junie/mcp/mcp.json` (token ghi trong tệp, 0600) |
 
 `mcp install` giữ nguyên cấu hình sẵn có, sao lưu tệp cũ (kèm thời điểm) ngay cạnh tệp, và từ
 chối tệp có chú thích (JSONC). Dùng `--file` để ghi vào tệp khác (ví dụ `.vscode/mcp.json` của

@@ -6,6 +6,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `mcp config|install junie`: JetBrains Junie (`~/.junie/mcp/mcp.json`); the printed JSON also works in
+  JetBrains AI Assistant (Settings | Tools | AI Assistant | MCP).
+
 ## [0.2.0] - 2026-12-27
 
 ### Added
