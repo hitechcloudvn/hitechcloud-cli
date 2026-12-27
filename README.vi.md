@@ -134,7 +134,7 @@ hồ sơ, cuối cùng là production. Tiền tố `/api` nằm trong base URL.
 | `balance` | số dư và tín dụng |
 | `api <METHOD> <path> [--data JSON\|@tệp\|-] [--query k=v]` | gọi thô User API |
 | `mcp config <client>`, `mcp install <client>` | kết nối trợ lý AI (xem dưới) |
-| `ai models`, `ai chat` | HiTechCloud AI Hub (đang triển khai) |
+| `ai models`, `ai chat` | Mô hình HiTechCloud AI Hub (AI Gateway) |
 | `completion bash\|zsh\|fish\|powershell` | script tự hoàn thành lệnh |
 | `version` | thông tin phiên bản |
 
@@ -206,18 +206,28 @@ hitechcloud mcp install vscode        # hỏi trước, sao lưu tệp cũ
 | `windsurf` | đoạn `mcp_config.json` | `~/.codeium/windsurf/mcp_config.json` |
 | `codex` | mục `config.toml` | `~/.codex/config.toml` (hoặc `$CODEX_HOME`) |
 | `chatgpt` | các bước Connectors | cấu hình trên giao diện ChatGPT |
+| `gemini` | đoạn `settings.json`, rồi `/mcp auth` | `~/.gemini/settings.json` |
+| `antigravity` | đoạn `mcp_config.json` | `~/.gemini/config/mcp_config.json` (token ghi trong tệp, 0600) |
+| `copilot-cli` | lệnh `copilot mcp add ...` | `~/.copilot/mcp-config.json` (hoặc `$COPILOT_HOME`; token ghi trong tệp, 0600) |
+| `devin` | đoạn cho Devin Desktop (trước là Windsurf) / Devin CLI | `~/.config/devin/mcp_config.json` (Windows `%APPDATA%\devin`) |
+| `cline` | đoạn `cline_mcp_settings.json` | `~/.cline/data/settings/cline_mcp_settings.json` (token ghi trong tệp, 0600) |
+| `roo` | đoạn `mcp.json` của Roo Code (cần `--token-env`) | `globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json` của VS Code |
+| `continue` | khối YAML Continue (cần `--token-env`) | `~/.continue/mcpServers/hitechcloud.yaml` (token đặt trong `~/.continue/.env`) |
+| `zed` | đoạn `context_servers` (chỉ OAuth) | `~/.config/zed/settings.json` (Windows `%APPDATA%\Zed`) |
+| `kiro` | đoạn `mcp.json` có `oauthScopes` chỉ đọc | `~/.kiro/settings/mcp.json` |
+| `amazon-q` | đoạn `mcp.json` của Amazon Q Developer IDE | `~/.aws/amazonq/mcp.json` (token ghi trong tệp, 0600) |
+| `visual-studio` | đoạn `.mcp.json` cho Visual Studio 2022 17.14+ / 2026 | `%USERPROFILE%\.mcp.json` (token ghi trong tệp, không commit) |
 
 `mcp install` giữ nguyên cấu hình sẵn có, sao lưu tệp cũ (kèm thời điểm) ngay cạnh tệp, và từ
 chối tệp có chú thích (JSONC). Dùng `--file` để ghi vào tệp khác (ví dụ `.vscode/mcp.json` của
 workspace). Thao tác tốn tiền hoặc phá huỷ luôn yêu cầu trợ lý hỏi bạn trước. Xem
 <https://developers.hitechcloud.vn/ket-noi-mcp>.
 
-## HiTechCloud AI Hub (đang triển khai)
+## HiTechCloud AI Hub
 
 `hitechcloud ai` gọi API mô hình kiểu OpenAI của
 [HiTechCloud AI Hub](https://developers.hitechcloud.vn/ai-hub)
-(`https://ai-mcpgw.hitechcloud.vn/v1`). Dịch vụ đang triển khai nên các lệnh này có thể báo chưa
-kết nối được.
+(`https://ai-hub.hitechcloud.vn/gateway/v1`). Tạo khoá `sk-...` ở AI Hub → AI Gateway → Khoá API.
 
 ```bash
 export HITECHCLOUD_AI_KEY=...          # tạo khoá ở https://ai-hub.hitechcloud.vn

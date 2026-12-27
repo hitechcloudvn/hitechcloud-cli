@@ -27,10 +27,51 @@ const (
 	Windsurf      = "windsurf"
 	Codex         = "codex"
 	ChatGPT       = "chatgpt"
+	Gemini        = "gemini"
+	Antigravity   = "antigravity"
+	CopilotCLI    = "copilot-cli"
+	Devin         = "devin"
+	Cline         = "cline"
+	Roo           = "roo"
+	Continue      = "continue"
+	Zed           = "zed"
+	Kiro          = "kiro"
+	AmazonQ       = "amazon-q"
+	VisualStudio  = "visual-studio"
 )
 
 // Clients lists supported clients in display order.
-var Clients = []string{ClaudeCode, ClaudeDesktop, Cursor, VSCode, Windsurf, Codex, ChatGPT}
+var Clients = []string{
+	ClaudeCode, ClaudeDesktop, Cursor, VSCode, Windsurf, Codex, ChatGPT,
+	Gemini, Antigravity, CopilotCLI, Devin, Cline, Roo, Continue, Zed, Kiro, AmazonQ, VisualStudio,
+}
+
+// ReadOnlyScopes are the scopes Kiro asks for by default (it otherwise
+// requests OpenID scopes the HiTechCloud server does not know).
+var ReadOnlyScopes = []string{"services:read", "billing:read", "domains:read", "dns:read", "tickets:read", "account:read"}
+
+// NeedsTokenValue reports whether a client cannot expand environment
+// variables in its config file, so a personal access token has to be written
+// into the file itself (which is then created with mode 0600).
+func NeedsTokenValue(client string) bool {
+	switch client {
+	case ClaudeDesktop, Antigravity, CopilotCLI, Cline, AmazonQ, VisualStudio:
+		return true
+	}
+	return false
+}
+
+// TokenRequired reports whether a client has no OAuth support for remote MCP
+// servers (or none that works with HiTechCloud), so --token-env is mandatory.
+func TokenRequired(client string) bool {
+	return client == Roo || client == Continue
+}
+
+// ErrTokenRequired means the client can only use a personal access token.
+var ErrTokenRequired = errors.New("this client does not support OAuth sign-in for remote MCP servers; pass --token-env NAME with a personal access token (create one at my.hitechcloud.vn -> API & MCP)")
+
+// ErrTokenUnsupported means the client cannot use a token from its config file safely.
+var ErrTokenUnsupported = errors.New("this client cannot read the token from an environment variable; use OAuth (omit --token-env) or the client's HiTechCloud extension")
 
 // ErrNoConfigFile means the client is configured through its UI, not a file.
 var ErrNoConfigFile = errors.New("this client is configured in its user interface; run `hitechcloud mcp config` for instructions")
@@ -127,6 +168,84 @@ func Render(client string, o Options) (string, error) {
 		if o.TokenEnv == "" {
 			fmt.Fprintf(&b, "# then sign in: codex mcp login %s\n", o.Name)
 		}
+	case Gemini:
+		b.WriteString("# ~/.gemini/settings.json (or .gemini/settings.json in a project)\n")
+		writeJSON(&b, map[string]any{"mcpServers": map[string]any{o.Name: geminiEntry(o)}})
+		if o.TokenEnv == "" {
+			fmt.Fprintf(&b, "# then inside Gemini CLI: /mcp auth %s\n", o.Name)
+		}
+	case Antigravity:
+		b.WriteString("# ~/.gemini/config/mcp_config.json (or .agents/mcp_config.json in a workspace)\n")
+		if o.TokenEnv != "" {
+			b.WriteString("# Antigravity does not read environment variables here: the token is stored in the file.\n")
+			o.TokenValue = "<value of $" + o.TokenEnv + ">"
+		}
+		writeJSON(&b, map[string]any{"mcpServers": map[string]any{o.Name: antigravityEntry(o)}})
+		if o.TokenEnv == "" {
+			fmt.Fprintf(&b, "# then in Antigravity: /mcp -> %s -> Authenticate\n", o.Name)
+		}
+	case CopilotCLI:
+		if o.TokenEnv == "" {
+			fmt.Fprintf(&b, "copilot mcp add --transport http %s %s\n", o.Name, o.URL)
+		} else {
+			fmt.Fprintf(&b, "copilot mcp add --transport http %s %s \\\n  --header \"Authorization: Bearer $%s\"\n", o.Name, o.URL, o.TokenEnv)
+			fmt.Fprintf(&b, "# the token is read from $%s when you run this command and stored in ~/.copilot/mcp-config.json\n", o.TokenEnv)
+		}
+		b.WriteString("# or install the plugin: copilot plugin marketplace add hitechcloudvn/hitechcloud-copilot\n")
+	case Devin:
+		b.WriteString("# Devin Desktop (formerly Windsurf) and Devin CLI: ~/.config/devin/mcp_config.json\n")
+		b.WriteString("# (Windows: %APPDATA%\\devin\\mcp_config.json; project: .devin/mcp_config.json)\n")
+		writeJSON(&b, map[string]any{"mcpServers": map[string]any{o.Name: devinEntry(o)}})
+		if o.TokenEnv == "" {
+			fmt.Fprintf(&b, "# then sign in: devin mcp login %s\n", o.Name)
+		}
+	case Cline:
+		b.WriteString("# ~/.cline/data/settings/cline_mcp_settings.json (Cline CLI and extension)\n")
+		if o.TokenEnv != "" {
+			b.WriteString("# Cline does not expand environment variables: the token is stored in the file.\n")
+			o.TokenValue = "<value of $" + o.TokenEnv + ">"
+		}
+		writeJSON(&b, map[string]any{"mcpServers": map[string]any{o.Name: clineEntry(o)}})
+	case Roo:
+		if o.TokenEnv == "" {
+			return "", ErrTokenRequired
+		}
+		b.WriteString("# Roo Code: .roo/mcp.json in a project, or the global mcp_settings.json\n")
+		writeJSON(&b, map[string]any{"mcpServers": map[string]any{o.Name: rooEntry(o)}})
+	case Continue:
+		if o.TokenEnv == "" {
+			return "", ErrTokenRequired
+		}
+		b.WriteString("# ~/.continue/mcpServers/" + o.Name + ".yaml (or .continue/mcpServers/ in a project)\n")
+		fmt.Fprintf(&b, "# put %s=hbuat_... into ~/.continue/.env\n", o.TokenEnv)
+		b.WriteString(continueYAML(o))
+	case Zed:
+		if o.TokenEnv != "" {
+			return "", ErrTokenUnsupported
+		}
+		b.WriteString("# Zed settings.json (zed: open settings), merge into \"context_servers\"\n")
+		writeJSON(&b, map[string]any{"context_servers": map[string]any{o.Name: map[string]any{"url": o.URL}}})
+		b.WriteString("# Zed signs you in with HiTechCloud ID when the server is first used.\n")
+	case Kiro:
+		b.WriteString("# ~/.kiro/settings/mcp.json (or .kiro/settings/mcp.json in a workspace)\n")
+		writeJSON(&b, map[string]any{"mcpServers": map[string]any{o.Name: kiroEntry(o)}})
+	case AmazonQ:
+		b.WriteString("# Amazon Q Developer IDE plugins: ~/.aws/amazonq/mcp.json\n")
+		if o.TokenEnv != "" {
+			b.WriteString("# Amazon Q does not expand environment variables: the token is stored in the file.\n")
+			o.TokenValue = "<value of $" + o.TokenEnv + ">"
+		}
+		writeJSON(&b, map[string]any{"mcpServers": map[string]any{o.Name: literalEntry(o, map[string]any{"type": "http", "url": o.URL})}})
+	case VisualStudio:
+		b.WriteString("# Visual Studio 2022 17.14+ / 2026: %USERPROFILE%\\.mcp.json (or <solution>\\.mcp.json)\n")
+		if o.TokenEnv != "" {
+			b.WriteString("# Visual Studio does not expand environment variables: keep this file out of source control.\n")
+			o.TokenValue = "<value of $" + o.TokenEnv + ">"
+		}
+		writeJSON(&b, map[string]any{"servers": map[string]any{o.Name: literalEntry(o, map[string]any{"type": "http", "url": o.URL})}})
+		if o.TokenEnv == "" {
+			b.WriteString("# then open the file in Visual Studio and use the \"Authentication Required\" CodeLens\n")
+		}
 	case ChatGPT:
 		b.WriteString("ChatGPT (web or desktop):\n")
 		b.WriteString("  1. Settings -> Connectors -> Advanced: turn on Developer mode.\n")
@@ -165,6 +284,75 @@ func urlEntry(o Options, urlKey string, withType bool) map[string]any {
 		e["headers"] = map[string]any{"Authorization": "Bearer ${env:" + o.TokenEnv + "}"}
 	}
 	return e
+}
+
+func geminiEntry(o Options) map[string]any {
+	e := map[string]any{"type": "http", "url": o.URL}
+	if o.TokenEnv != "" {
+		e["headers"] = map[string]any{"Authorization": "Bearer ${" + o.TokenEnv + "}"}
+	}
+	return e
+}
+
+// literalEntry adds the token value itself, for clients that cannot read
+// environment variables (see NeedsTokenValue).
+func literalEntry(o Options, e map[string]any) map[string]any {
+	if o.TokenEnv != "" {
+		e["headers"] = map[string]any{"Authorization": "Bearer " + o.TokenValue}
+	}
+	return e
+}
+
+func antigravityEntry(o Options) map[string]any {
+	return literalEntry(o, map[string]any{"serverUrl": o.URL, "disabled": false})
+}
+
+func copilotEntry(o Options) map[string]any {
+	return literalEntry(o, map[string]any{"type": "http", "url": o.URL, "tools": []any{"*"}})
+}
+
+func devinEntry(o Options) map[string]any {
+	e := map[string]any{"url": o.URL, "transport": "http"}
+	if o.TokenEnv != "" {
+		e["headers"] = map[string]any{"Authorization": "Bearer ${env:" + o.TokenEnv + "}"}
+	}
+	return e
+}
+
+func clineEntry(o Options) map[string]any {
+	return literalEntry(o, map[string]any{
+		"type": "streamableHttp", "url": o.URL, "disabled": false, "timeout": 60, "autoApprove": []any{},
+	})
+}
+
+func rooEntry(o Options) map[string]any {
+	return map[string]any{
+		"type":        "streamable-http",
+		"url":         o.URL,
+		"headers":     map[string]any{"Authorization": "Bearer ${env:" + o.TokenEnv + "}"},
+		"disabled":    false,
+		"timeout":     60,
+		"alwaysAllow": []any{},
+	}
+}
+
+func kiroEntry(o Options) map[string]any {
+	scopes := make([]any, len(ReadOnlyScopes))
+	for i, s := range ReadOnlyScopes {
+		scopes[i] = s
+	}
+	e := map[string]any{"url": o.URL, "oauthScopes": scopes}
+	if o.TokenEnv != "" {
+		e["headers"] = map[string]any{"Authorization": "Bearer ${" + o.TokenEnv + "}"}
+	}
+	return e
+}
+
+// continueYAML is a complete Continue config block (one file per block).
+func continueYAML(o Options) string {
+	return fmt.Sprintf("name: HiTechCloud MCP\nversion: 0.1.0\nschema: v1\nmcpServers:\n"+
+		"  - name: HiTechCloud\n    type: streamable-http\n    url: %s\n"+
+		"    apiKey: ${{ secrets.%s }}\n", o.URL, o.TokenEnv)
 }
 
 func codexBlock(o Options) string {
@@ -242,6 +430,40 @@ func ConfigPath(client string, e Env) (string, error) {
 			return filepath.Join(h, "config.toml"), nil
 		}
 		return filepath.Join(e.Home, ".codex", "config.toml"), nil
+	case Gemini:
+		return filepath.Join(e.Home, ".gemini", "settings.json"), nil
+	case Antigravity:
+		return filepath.Join(e.Home, ".gemini", "config", "mcp_config.json"), nil
+	case CopilotCLI:
+		if h := get("COPILOT_HOME"); h != "" {
+			return filepath.Join(h, "mcp-config.json"), nil
+		}
+		return filepath.Join(e.Home, ".copilot", "mcp-config.json"), nil
+	case Devin:
+		if e.GOOS == "windows" {
+			return filepath.Join(appData, "devin", "mcp_config.json"), nil
+		}
+		return filepath.Join(xdg, "devin", "mcp_config.json"), nil
+	case Cline:
+		if p := get("CLINE_MCP_SETTINGS_PATH"); p != "" {
+			return p, nil
+		}
+		return filepath.Join(e.Home, ".cline", "data", "settings", "cline_mcp_settings.json"), nil
+	case Roo:
+		return appDir("Code", "User", "globalStorage", "rooveterinaryinc.roo-cline", "settings", "mcp_settings.json"), nil
+	case Continue:
+		return filepath.Join(e.Home, ".continue", "mcpServers", "hitechcloud.yaml"), nil
+	case Zed:
+		if e.GOOS == "windows" {
+			return filepath.Join(appData, "Zed", "settings.json"), nil
+		}
+		return filepath.Join(e.Home, ".config", "zed", "settings.json"), nil
+	case Kiro:
+		return filepath.Join(e.Home, ".kiro", "settings", "mcp.json"), nil
+	case AmazonQ:
+		return filepath.Join(e.Home, ".aws", "amazonq", "mcp.json"), nil
+	case VisualStudio:
+		return filepath.Join(e.Home, ".mcp.json"), nil
 	case ChatGPT:
 		return "", ErrNoConfigFile
 	}
@@ -276,6 +498,43 @@ func Merge(client string, existing []byte, o Options) ([]byte, error) {
 		return mergeJSON(existing, "servers", o.Name, urlEntry(o, "url", true))
 	case Windsurf:
 		return mergeJSON(existing, "mcpServers", o.Name, urlEntry(o, "serverUrl", false))
+	case Gemini:
+		return mergeJSON(existing, "mcpServers", o.Name, geminiEntry(o))
+	case Devin:
+		return mergeJSON(existing, "mcpServers", o.Name, devinEntry(o))
+	case Kiro:
+		return mergeJSON(existing, "mcpServers", o.Name, kiroEntry(o))
+	case Roo:
+		if o.TokenEnv == "" {
+			return nil, ErrTokenRequired
+		}
+		return mergeJSON(existing, "mcpServers", o.Name, rooEntry(o))
+	case Continue:
+		if o.TokenEnv == "" {
+			return nil, ErrTokenRequired
+		}
+		return []byte(continueYAML(o)), nil
+	case Zed:
+		if o.TokenEnv != "" {
+			return nil, ErrTokenUnsupported
+		}
+		return mergeJSON(existing, "context_servers", o.Name, map[string]any{"url": o.URL})
+	case Antigravity, CopilotCLI, Cline, AmazonQ, VisualStudio:
+		if o.TokenEnv != "" && o.TokenValue == "" {
+			return nil, fmt.Errorf("environment variable %s is empty", o.TokenEnv)
+		}
+		if client == VisualStudio {
+			return mergeJSON(existing, "servers", o.Name, literalEntry(o, map[string]any{"type": "http", "url": o.URL}))
+		}
+		entry := map[string]func(Options) map[string]any{
+			Antigravity: antigravityEntry,
+			CopilotCLI:  copilotEntry,
+			Cline:       clineEntry,
+			AmazonQ: func(o Options) map[string]any {
+				return literalEntry(o, map[string]any{"type": "http", "url": o.URL})
+			},
+		}[client]
+		return mergeJSON(existing, "mcpServers", o.Name, entry(o))
 	}
 	return nil, fmt.Errorf("unknown client %q", client)
 }

@@ -135,7 +135,7 @@ in the profile, then production. The `/api` prefix is part of the base URL.
 | `balance` | account balance and credit |
 | `api <METHOD> <path> [--data JSON\|@file\|-] [--query k=v]` | raw User API call |
 | `mcp config <client>`, `mcp install <client>` | connect AI assistants (see below) |
-| `ai models`, `ai chat` | HiTechCloud AI Hub (being rolled out) |
+| `ai models`, `ai chat` | HiTechCloud AI Hub models (AI Gateway) |
 | `completion bash\|zsh\|fish\|powershell` | shell completion script |
 | `version` | version information |
 
@@ -207,18 +207,28 @@ hitechcloud mcp install vscode        # asks first, backs up the old file
 | `windsurf` | `mcp_config.json` snippet | `~/.codeium/windsurf/mcp_config.json` |
 | `codex` | `config.toml` section | `~/.codex/config.toml` (or `$CODEX_HOME`) |
 | `chatgpt` | Connectors steps | configured in the ChatGPT UI |
+| `gemini` | `settings.json` snippet, then `/mcp auth` | `~/.gemini/settings.json` |
+| `antigravity` | `mcp_config.json` snippet | `~/.gemini/config/mcp_config.json` (token stored in the file, 0600) |
+| `copilot-cli` | `copilot mcp add ...` command | `~/.copilot/mcp-config.json` (or `$COPILOT_HOME`; token stored, 0600) |
+| `devin` | Devin Desktop (formerly Windsurf) / Devin CLI snippet | `~/.config/devin/mcp_config.json` (Windows `%APPDATA%\devin`) |
+| `cline` | `cline_mcp_settings.json` snippet | `~/.cline/data/settings/cline_mcp_settings.json` (token stored, 0600) |
+| `roo` | Roo Code `mcp.json` snippet (needs `--token-env`) | VS Code `globalStorage/rooveterinaryinc.roo-cline/settings/mcp_settings.json` |
+| `continue` | Continue YAML block (needs `--token-env`) | `~/.continue/mcpServers/hitechcloud.yaml` (token goes in `~/.continue/.env`) |
+| `zed` | `context_servers` snippet (OAuth only) | `~/.config/zed/settings.json` (Windows `%APPDATA%\Zed`) |
+| `kiro` | `mcp.json` snippet with read-only `oauthScopes` | `~/.kiro/settings/mcp.json` |
+| `amazon-q` | Amazon Q Developer IDE `mcp.json` snippet | `~/.aws/amazonq/mcp.json` (token stored, 0600) |
+| `visual-studio` | Visual Studio 2022 17.14+ / 2026 `.mcp.json` snippet | `%USERPROFILE%\.mcp.json` (token stored, keep it out of source control) |
 
 `mcp install` keeps existing settings, writes a timestamped backup next to the file and
 refuses files with comments (JSONC). Use `--file` to target another file (for example a
 workspace `.vscode/mcp.json`). Actions that cost money or destroy data always require the
 assistant to ask you first. See <https://developers.hitechcloud.vn/ket-noi-mcp>.
 
-## HiTechCloud AI Hub (being rolled out)
+## HiTechCloud AI Hub
 
 `hitechcloud ai` calls the OpenAI-compatible model API of
 [HiTechCloud AI Hub](https://developers.hitechcloud.vn/ai-hub)
-(`https://ai-mcpgw.hitechcloud.vn/v1`). The service is still being rolled out, so these
-commands may report that it is not reachable yet.
+(`https://ai-hub.hitechcloud.vn/gateway/v1`). Create the `sk-...` key in AI Hub → AI Gateway → API keys.
 
 ```bash
 export HITECHCLOUD_AI_KEY=...          # create a key at https://ai-hub.hitechcloud.vn

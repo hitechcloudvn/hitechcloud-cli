@@ -6,6 +6,19 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `mcp config|install` for more clients: `gemini` (Gemini CLI), `antigravity` (Antigravity CLI/App),
+  `copilot-cli` (GitHub Copilot CLI), `devin` (Devin Desktop, formerly Windsurf, and Devin CLI),
+  `cline`, `roo` (Roo Code), `continue`, `zed`, `kiro`, `amazon-q` (Amazon Q Developer IDE) and `visual-studio` (Visual Studio 2022 17.14+ / 2026).
+  Clients that cannot read environment variables get the token value itself in a 0600 file;
+  Roo Code and Continue require `--token-env`; Zed is OAuth only; Kiro asks for read-only scopes.
+
+### Changed
+
+- `hitechcloud ai` uses the AI Gateway at `https://ai-hub.hitechcloud.vn/gateway/v1` (the old
+  `ai-mcpgw.hitechcloud.vn` host is retired).
+
 ### Fixed
 
 - `--env production` / `--env ote` now resolve to `https://api.hitechcloud.vn/api` and

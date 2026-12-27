@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -294,7 +295,7 @@ func TestAIUnavailableIsFriendly(t *testing.T) {
 	defer srv.Close()
 	t.Setenv(EnvAIKey, "test-key")
 	r := run("", "ai", "models", "--ai-url", srv.URL)
-	if r.code != ExitNetwork || !strings.Contains(r.err, "being rolled out") {
+	if r.code != ExitNetwork || !strings.Contains(r.err, "under maintenance") {
 		t.Fatalf("%+v", r)
 	}
 	t.Setenv(EnvAIKey, "")
@@ -327,5 +328,25 @@ func TestDomainsCheck(t *testing.T) {
 	}
 	if r := run("", "domains", "check", "free.example", "-q"); r.out != "yes\n" {
 		t.Fatalf("quiet: %+v", r)
+	}
+}
+
+func TestMCPInstallLiteralTokenClient(t *testing.T) {
+	setup(t)
+	file := filepath.Join(t.TempDir(), "cline_mcp_settings.json")
+	t.Setenv("HITECHCLOUD_TOKEN", "hbuat_testvalue")
+	r := run("", "mcp", "install", "cline", "--file", file, "--yes", "--token-env", "HITECHCLOUD_TOKEN")
+	if r.code != 0 {
+		t.Fatalf("install: %+v", r)
+	}
+	data, _ := os.ReadFile(file)
+	if !strings.Contains(string(data), "Bearer hbuat_testvalue") || !strings.Contains(string(data), `"streamableHttp"`) {
+		t.Fatalf("file: %s", data)
+	}
+	if st, err := os.Stat(file); err != nil || (runtime.GOOS != "windows" && st.Mode().Perm() != 0o600) {
+		t.Fatalf("mode = %v (%v)", st.Mode().Perm(), err)
+	}
+	if r := run("", "mcp", "install", "roo", "--file", file, "--yes"); r.code != ExitUsage {
+		t.Fatalf("roo without token must be refused: %+v", r)
 	}
 }
