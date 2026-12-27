@@ -61,9 +61,6 @@ manifest at the release archives and `checksums.txt`; the archive layout is
 ## Quick start
 
 ```bash
-# Until api.hitechcloud.vn opens, use the current endpoint:
-export HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api
-
 # 1. Create a personal access token at my.hitechcloud.vn -> API & MCP, then:
 hitechcloud login                 # paste the hbuat_... token (input is hidden)
 hitechcloud whoami
@@ -84,13 +81,12 @@ hitechcloud services list -q      # IDs only
 
 | `--env` | Base URL | Notes |
 |---|---|---|
-| `production` (default) | `https://api.hitechcloud.vn` | opening soon |
-| `ote` | `https://ote.hitechcloud.vn` | sandbox with sample data, opening soon; demo account `demo@ote.hitechcloud.vn` / `ote-demo-2026` |
-| `legacy` (alias `my`) | `https://my.hitechcloud.vn/api` | works today |
+| `production` (default) | `https://api.hitechcloud.vn/api` | your real account |
+| `ote` | `https://ote.hitechcloud.vn/api` | sandbox with sample data; demo account `demo@ote.hitechcloud.vn` / `ote-demo-2026` |
+| `legacy` (alias `my`) | `https://api.hitechcloud.vn/api` | compatibility alias of `production` (`https://my.hitechcloud.vn/api` now redirects 308 there) |
 
 Resolution order: `--api-url`, `--env`, `HITECHCLOUD_API_URL`, `HITECHCLOUD_ENV`, the URL saved
-in the profile, then production. Until `api.hitechcloud.vn` opens, set
-`HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`.
+in the profile, then production. The `/api` prefix is part of the base URL.
 
 ## Authentication
 

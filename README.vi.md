@@ -61,9 +61,6 @@ gói trong bản phát hành và `checksums.txt`; cấu trúc gói là
 ## Bắt đầu nhanh
 
 ```bash
-# Tới khi api.hitechcloud.vn mở, dùng địa chỉ đang chạy:
-export HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api
-
 # 1. Tạo token cá nhân ở my.hitechcloud.vn -> API & MCP, rồi:
 hitechcloud login                 # dán token hbuat_... (không hiện khi gõ)
 hitechcloud whoami
@@ -84,13 +81,12 @@ hitechcloud services list -q      # chỉ in mã
 
 | `--env` | Địa chỉ gốc | Ghi chú |
 |---|---|---|
-| `production` (mặc định) | `https://api.hitechcloud.vn` | sắp mở |
-| `ote` | `https://ote.hitechcloud.vn` | sandbox dữ liệu mẫu, sắp mở; tài khoản demo `demo@ote.hitechcloud.vn` / `ote-demo-2026` |
-| `legacy` (bí danh `my`) | `https://my.hitechcloud.vn/api` | đang chạy |
+| `production` (mặc định) | `https://api.hitechcloud.vn/api` | tài khoản thật |
+| `ote` | `https://ote.hitechcloud.vn/api` | sandbox dữ liệu mẫu; tài khoản demo `demo@ote.hitechcloud.vn` / `ote-demo-2026` |
+| `legacy` (bí danh `my`) | `https://api.hitechcloud.vn/api` | bí danh tương thích của `production` (`https://my.hitechcloud.vn/api` nay chuyển hướng 308 sang đây) |
 
 Thứ tự ưu tiên: `--api-url`, `--env`, `HITECHCLOUD_API_URL`, `HITECHCLOUD_ENV`, địa chỉ lưu trong
-hồ sơ, cuối cùng là production. Tới khi `api.hitechcloud.vn` mở, đặt
-`HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`.
+hồ sơ, cuối cùng là production. Tiền tố `/api` nằm trong base URL.
 
 ## Xác thực
 
