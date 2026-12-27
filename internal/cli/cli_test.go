@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 
@@ -342,7 +343,7 @@ func TestMCPInstallLiteralTokenClient(t *testing.T) {
 	if !strings.Contains(string(data), "Bearer hbuat_testvalue") || !strings.Contains(string(data), `"streamableHttp"`) {
 		t.Fatalf("file: %s", data)
 	}
-	if st, err := os.Stat(file); err != nil || st.Mode().Perm() != 0o600 {
+	if st, err := os.Stat(file); err != nil || (runtime.GOOS != "windows" && st.Mode().Perm() != 0o600) {
 		t.Fatalf("mode = %v (%v)", st.Mode().Perm(), err)
 	}
 	if r := run("", "mcp", "install", "roo", "--file", file, "--yes"); r.code != ExitUsage {
