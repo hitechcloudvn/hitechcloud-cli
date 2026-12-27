@@ -18,9 +18,9 @@ import (
 
 // Preset base URLs for the User API.
 const (
-	ProductionURL = "https://api.hitechcloud.vn"
-	OTEURL        = "https://ote.hitechcloud.vn"
-	LegacyURL     = "https://my.hitechcloud.vn/api"
+	ProductionURL = "https://api.hitechcloud.vn/api"
+	OTEURL        = "https://ote.hitechcloud.vn/api"
+	LegacyURL     = "https://api.hitechcloud.vn/api"
 )
 
 // Presets maps environment names accepted by --env to base URLs.

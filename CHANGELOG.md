@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `--env production` / `--env ote` now resolve to `https://api.hitechcloud.vn/api` and
+  `https://ote.hitechcloud.vn/api`: the public gateway serves the User API under `/api/`, so the
+  previous presets returned `404 not_found`.
+- `legacy` / `my` are now aliases of `production` (`https://my.hitechcloud.vn/api` redirects 308
+  for external callers). README no longer asks to set `HITECHCLOUD_API_URL=https://my.hitechcloud.vn/api`.
+
 ## [0.1.0] - 2026-12-27
 
 ### Added

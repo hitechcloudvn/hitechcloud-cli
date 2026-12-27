@@ -221,15 +221,15 @@ func TestDebugMasksToken(t *testing.T) {
 func TestEnvPresetAndAPIURLPrecedence(t *testing.T) {
 	setup(t)
 	a := NewApp(strings.NewReader(""), &bytes.Buffer{}, &bytes.Buffer{})
-	if u, _ := a.baseURL(nil); u != "https://api.hitechcloud.vn" {
+	if u, _ := a.baseURL(nil); u != "https://api.hitechcloud.vn/api" {
 		t.Fatalf("default = %q", u)
 	}
-	t.Setenv(EnvAPIURL, "https://my.hitechcloud.vn/api/")
-	if u, _ := a.baseURL(nil); u != "https://my.hitechcloud.vn/api" {
+	t.Setenv(EnvAPIURL, "https://api.hitechcloud.vn/api/")
+	if u, _ := a.baseURL(nil); u != "https://api.hitechcloud.vn/api" {
 		t.Fatalf("env var = %q", u)
 	}
 	a.env = "ote"
-	if u, _ := a.baseURL(nil); u != "https://ote.hitechcloud.vn" {
+	if u, _ := a.baseURL(nil); u != "https://ote.hitechcloud.vn/api" {
 		t.Fatalf("--env = %q", u)
 	}
 	a.apiURL = "https://custom.example"
