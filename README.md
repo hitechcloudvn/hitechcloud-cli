@@ -25,7 +25,7 @@ Download an archive for your platform from the
 
 ```bash
 # Linux / macOS
-VERSION=0.1.0
+VERSION=0.2.2
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')          # linux or darwin
 ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
 NAME="hitechcloud_${VERSION}_${OS}_${ARCH}"
@@ -39,7 +39,7 @@ hitechcloud version
 
 ```powershell
 # Windows (PowerShell)
-$Version = "0.1.0"
+$Version = "0.2.2"
 $Name = "hitechcloud_${Version}_windows_amd64"
 Invoke-WebRequest "https://github.com/hitechcloudvn/hitechcloud-cli/releases/download/v$Version/$Name.zip" -OutFile "$Name.zip"
 Expand-Archive "$Name.zip" -DestinationPath .
@@ -52,11 +52,15 @@ Expand-Archive "$Name.zip" -DestinationPath .
 go install github.com/hitechcloudvn/hitechcloud-cli/cmd/hitechcloud@latest
 ```
 
-### Homebrew and Scoop
+### Homebrew
 
-There is no official tap or bucket yet. If you maintain your own, point the formula or
-manifest at the release archives and `checksums.txt`; the archive layout is
-`hitechcloud_<version>_<os>_<arch>/hitechcloud[.exe]`.
+```bash
+brew install hitechcloudvn/tap/hitechcloud-cli
+```
+
+The formula lives in [hitechcloudvn/homebrew-tap](https://github.com/hitechcloudvn/homebrew-tap) and
+installs the release archives (SHA-256 checked). There is no official Scoop bucket yet; on Windows use
+the zip above.
 
 ## Quick start
 

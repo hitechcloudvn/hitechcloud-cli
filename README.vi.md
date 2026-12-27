@@ -25,7 +25,7 @@ Tải gói cho nền tảng của bạn ở
 
 ```bash
 # Linux / macOS
-VERSION=0.1.0
+VERSION=0.2.2
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')          # linux hoặc darwin
 ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
 NAME="hitechcloud_${VERSION}_${OS}_${ARCH}"
@@ -39,7 +39,7 @@ hitechcloud version
 
 ```powershell
 # Windows (PowerShell)
-$Version = "0.1.0"
+$Version = "0.2.2"
 $Name = "hitechcloud_${Version}_windows_amd64"
 Invoke-WebRequest "https://github.com/hitechcloudvn/hitechcloud-cli/releases/download/v$Version/$Name.zip" -OutFile "$Name.zip"
 Expand-Archive "$Name.zip" -DestinationPath .
@@ -52,11 +52,14 @@ Expand-Archive "$Name.zip" -DestinationPath .
 go install github.com/hitechcloudvn/hitechcloud-cli/cmd/hitechcloud@latest
 ```
 
-### Homebrew và Scoop
+### Homebrew
 
-Hiện chưa có tap/bucket chính thức. Nếu bạn tự duy trì, hãy trỏ formula hoặc manifest tới các
-gói trong bản phát hành và `checksums.txt`; cấu trúc gói là
-`hitechcloud_<phiên bản>_<os>_<arch>/hitechcloud[.exe]`.
+```bash
+brew install hitechcloudvn/tap/hitechcloud-cli
+```
+
+Formula nằm ở [hitechcloudvn/homebrew-tap](https://github.com/hitechcloudvn/homebrew-tap) và tải đúng
+gói trong bản phát hành (kiểm SHA-256). Chưa có bucket Scoop chính thức; trên Windows dùng gói zip ở trên.
 
 ## Bắt đầu nhanh
 
