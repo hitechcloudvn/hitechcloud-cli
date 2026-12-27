@@ -25,7 +25,7 @@ Download an archive for your platform from the
 
 ```bash
 # Linux / macOS
-VERSION=0.2.2
+VERSION=0.3.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')          # linux or darwin
 ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
 NAME="hitechcloud_${VERSION}_${OS}_${ARCH}"
@@ -39,7 +39,7 @@ hitechcloud version
 
 ```powershell
 # Windows (PowerShell)
-$Version = "0.2.2"
+$Version = "0.3.0"
 $Name = "hitechcloud_${Version}_windows_amd64"
 Invoke-WebRequest "https://github.com/hitechcloudvn/hitechcloud-cli/releases/download/v$Version/$Name.zip" -OutFile "$Name.zip"
 Expand-Archive "$Name.zip" -DestinationPath .
@@ -91,6 +91,11 @@ hitechcloud services list -q      # IDs only
 
 Resolution order: `--api-url`, `--env`, `HITECHCLOUD_API_URL`, `HITECHCLOUD_ENV`, the URL saved
 in the profile, then production. The `/api` prefix is part of the base URL.
+
+OTE simulates the calls an integration needs, with simulated state and no billing: `/details`,
+`/balance`, `/category`, `/order`, `/domain/order`, `/certificate/*`, and VM power and suspend under
+`/service/{id}/vms/...`. Other calls may answer `501 ote_not_simulated`. Try orders there first, for
+example `hitechcloud --env ote api GET /category`.
 
 ## Authentication
 
@@ -268,6 +273,8 @@ Releases are built by GitHub Actions when a `v*` tag is pushed.
 | [hitechcloud-sdk](https://github.com/hitechcloudvn/hitechcloud-sdk) | User API SDKs for many languages ([docs](https://developers.hitechcloud.vn/sdk)) |
 | [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills) | Agent Skills and the Claude Code plugin ([docs](https://developers.hitechcloud.vn/claude-plugin)) |
 | [hitechcloud-vscode](https://github.com/hitechcloudvn/hitechcloud-vscode) | VS Code extension ([docs](https://developers.hitechcloud.vn/vscode)) |
+| [terraform-provider-hitechcloud](https://github.com/hitechcloudvn/terraform-provider-hitechcloud) | Terraform / OpenTofu provider `hitechcloudvn/hitechcloud` v1.3.1, GPG-signed releases |
+| [HiTechCloud Panel](https://panel.hitechcloud.vn) | Hosting control panel for your own Linux server. Its server-side command is `hitechcloudcli` (for example `hitechcloudcli license <key>`), a different tool from this CLI. Signed builds: [hitechcloud-panel-releases](https://github.com/hitechcloudvn/hitechcloud-panel-releases) |
 
 Documentation: [CLI](https://developers.hitechcloud.vn/cli) ·
 [User API](https://developers.hitechcloud.vn/user-api) ·

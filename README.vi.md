@@ -25,7 +25,7 @@ Tải gói cho nền tảng của bạn ở
 
 ```bash
 # Linux / macOS
-VERSION=0.2.2
+VERSION=0.3.0
 OS=$(uname -s | tr '[:upper:]' '[:lower:]')          # linux hoặc darwin
 ARCH=$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')
 NAME="hitechcloud_${VERSION}_${OS}_${ARCH}"
@@ -39,7 +39,7 @@ hitechcloud version
 
 ```powershell
 # Windows (PowerShell)
-$Version = "0.2.2"
+$Version = "0.3.0"
 $Name = "hitechcloud_${Version}_windows_amd64"
 Invoke-WebRequest "https://github.com/hitechcloudvn/hitechcloud-cli/releases/download/v$Version/$Name.zip" -OutFile "$Name.zip"
 Expand-Archive "$Name.zip" -DestinationPath .
@@ -90,6 +90,11 @@ hitechcloud services list -q      # chỉ in mã
 
 Thứ tự ưu tiên: `--api-url`, `--env`, `HITECHCLOUD_API_URL`, `HITECHCLOUD_ENV`, địa chỉ lưu trong
 hồ sơ, cuối cùng là production. Tiền tố `/api` nằm trong base URL.
+
+OTE mô phỏng các lệnh gọi một tích hợp cần, trạng thái giả lập và không tính tiền: `/details`,
+`/balance`, `/category`, `/order`, `/domain/order`, `/certificate/*`, bật/tắt và tạm ngưng VM dưới
+`/service/{id}/vms/...`. Lệnh gọi khác có thể trả `501 ote_not_simulated`. Nên thử đặt hàng ở OTE trước,
+ví dụ `hitechcloud --env ote api GET /category`.
 
 ## Xác thực
 
@@ -266,6 +271,8 @@ Bản phát hành do GitHub Actions dựng khi đẩy tag `v*`.
 | [hitechcloud-sdk](https://github.com/hitechcloudvn/hitechcloud-sdk) | SDK User API đa ngôn ngữ ([tài liệu](https://developers.hitechcloud.vn/sdk)) |
 | [hitechcloud-skills](https://github.com/hitechcloudvn/hitechcloud-skills) | Agent Skills và plugin Claude Code ([tài liệu](https://developers.hitechcloud.vn/claude-plugin)) |
 | [hitechcloud-vscode](https://github.com/hitechcloudvn/hitechcloud-vscode) | Tiện ích VS Code ([tài liệu](https://developers.hitechcloud.vn/vscode)) |
+| [terraform-provider-hitechcloud](https://github.com/hitechcloudvn/terraform-provider-hitechcloud) | Provider Terraform / OpenTofu `hitechcloudvn/hitechcloud` v1.3.1, bản phát hành có ký GPG |
+| [HiTechCloud Panel](https://panel.hitechcloud.vn) | Bảng điều khiển hosting cho máy chủ Linux của bạn. Lệnh trên máy chủ là `hitechcloudcli` (ví dụ `hitechcloudcli license <key>`), khác với CLI này. Bản build có ký: [hitechcloud-panel-releases](https://github.com/hitechcloudvn/hitechcloud-panel-releases) |
 
 Tài liệu: [CLI](https://developers.hitechcloud.vn/cli) ·
 [User API](https://developers.hitechcloud.vn/user-api) ·
