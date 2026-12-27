@@ -38,12 +38,13 @@ const (
 	Kiro          = "kiro"
 	AmazonQ       = "amazon-q"
 	VisualStudio  = "visual-studio"
+	Junie         = "junie"
 )
 
 // Clients lists supported clients in display order.
 var Clients = []string{
 	ClaudeCode, ClaudeDesktop, Cursor, VSCode, Windsurf, Codex, ChatGPT,
-	Gemini, Antigravity, CopilotCLI, Devin, Cline, Roo, Continue, Zed, Kiro, AmazonQ, VisualStudio,
+	Gemini, Antigravity, CopilotCLI, Devin, Cline, Roo, Continue, Zed, Kiro, AmazonQ, VisualStudio, Junie,
 }
 
 // ReadOnlyScopes are the scopes Kiro asks for by default (it otherwise
@@ -55,7 +56,7 @@ var ReadOnlyScopes = []string{"services:read", "billing:read", "domains:read", "
 // into the file itself (which is then created with mode 0600).
 func NeedsTokenValue(client string) bool {
 	switch client {
-	case ClaudeDesktop, Antigravity, CopilotCLI, Cline, AmazonQ, VisualStudio:
+	case ClaudeDesktop, Antigravity, CopilotCLI, Cline, AmazonQ, VisualStudio, Junie:
 		return true
 	}
 	return false
@@ -246,6 +247,14 @@ func Render(client string, o Options) (string, error) {
 		if o.TokenEnv == "" {
 			b.WriteString("# then open the file in Visual Studio and use the \"Authentication Required\" CodeLens\n")
 		}
+	case Junie:
+		b.WriteString("# JetBrains Junie: ~/.junie/mcp/mcp.json (or .junie/mcp/mcp.json in a project).\n")
+		b.WriteString("# JetBrains AI Assistant: paste the same JSON in Settings | Tools | AI Assistant | Model Context Protocol (MCP).\n")
+		if o.TokenEnv != "" {
+			b.WriteString("# Junie does not expand environment variables: the token is stored in the file.\n")
+			o.TokenValue = "<value of $" + o.TokenEnv + ">"
+		}
+		writeJSON(&b, map[string]any{"mcpServers": map[string]any{o.Name: literalEntry(o, map[string]any{"url": o.URL})}})
 	case ChatGPT:
 		b.WriteString("ChatGPT (web or desktop):\n")
 		b.WriteString("  1. Settings -> Connectors -> Advanced: turn on Developer mode.\n")
@@ -464,6 +473,8 @@ func ConfigPath(client string, e Env) (string, error) {
 		return filepath.Join(e.Home, ".aws", "amazonq", "mcp.json"), nil
 	case VisualStudio:
 		return filepath.Join(e.Home, ".mcp.json"), nil
+	case Junie:
+		return filepath.Join(e.Home, ".junie", "mcp", "mcp.json"), nil
 	case ChatGPT:
 		return "", ErrNoConfigFile
 	}
@@ -519,7 +530,7 @@ func Merge(client string, existing []byte, o Options) ([]byte, error) {
 			return nil, ErrTokenUnsupported
 		}
 		return mergeJSON(existing, "context_servers", o.Name, map[string]any{"url": o.URL})
-	case Antigravity, CopilotCLI, Cline, AmazonQ, VisualStudio:
+	case Antigravity, CopilotCLI, Cline, AmazonQ, VisualStudio, Junie:
 		if o.TokenEnv != "" && o.TokenValue == "" {
 			return nil, fmt.Errorf("environment variable %s is empty", o.TokenEnv)
 		}
@@ -530,6 +541,9 @@ func Merge(client string, existing []byte, o Options) ([]byte, error) {
 			Antigravity: antigravityEntry,
 			CopilotCLI:  copilotEntry,
 			Cline:       clineEntry,
+			Junie: func(o Options) map[string]any {
+				return literalEntry(o, map[string]any{"url": o.URL})
+			},
 			AmazonQ: func(o Options) map[string]any {
 				return literalEntry(o, map[string]any{"type": "http", "url": o.URL})
 			},

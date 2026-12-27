@@ -40,6 +40,7 @@ func TestMergeNewClientsOAuth(t *testing.T) {
 		Kiro:         {"mcpServers", map[string]any{"url": DefaultURL}},
 		AmazonQ:      {"mcpServers", map[string]any{"type": "http", "url": DefaultURL}},
 		VisualStudio: {"servers", map[string]any{"type": "http", "url": DefaultURL}},
+		Junie:        {"mcpServers", map[string]any{"url": DefaultURL}},
 	}
 	for client, c := range cases {
 		out, err := Merge(client, []byte(`{"other": 1}`), Options{})
@@ -97,7 +98,7 @@ func TestEnvExpandingClientsNeverStoreToken(t *testing.T) {
 }
 
 func TestLiteralTokenClients(t *testing.T) {
-	for _, client := range []string{Antigravity, CopilotCLI, Cline, AmazonQ} {
+	for _, client := range []string{Antigravity, CopilotCLI, Cline, AmazonQ, Junie} {
 		if !NeedsTokenValue(client) {
 			t.Fatalf("%s should need the token value", client)
 		}
@@ -168,6 +169,7 @@ func TestConfigPathNewClients(t *testing.T) {
 		Kiro:         filepath.Join(home, ".kiro", "settings", "mcp.json"),
 		AmazonQ:      filepath.Join(home, ".aws", "amazonq", "mcp.json"),
 		VisualStudio: filepath.Join(home, ".mcp.json"),
+		Junie:        filepath.Join(home, ".junie", "mcp", "mcp.json"),
 	}
 	for c, want := range cases {
 		got, err := ConfigPath(c, linux)

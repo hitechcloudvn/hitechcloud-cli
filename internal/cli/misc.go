@@ -114,7 +114,7 @@ func (a *App) mcpCommand() *cobra.Command {
 		Short: "Connect AI assistants to the HiTechCloud MCP server",
 		Long: "Generate or install configuration that connects AI assistants (Claude, ChatGPT, Codex,\n" +
 			"Cursor, VS Code, Windsurf/Devin, Gemini CLI, Antigravity, GitHub Copilot CLI, Cline, Roo Code,\n" +
-			"Continue, Zed, Kiro, Amazon Q, Visual Studio) to the HiTechCloud customer MCP server at\n" +
+			"Continue, Zed, Kiro, Amazon Q, Visual Studio, JetBrains Junie) to the HiTechCloud customer MCP server at\n" +
 			mcpconfig.DefaultURL + ".\n\n" +
 			"Without --token-env the assistant signs you in with HiTechCloud ID (OAuth). With\n" +
 			"--token-env NAME it sends the personal access token stored in that environment variable.\n" +
