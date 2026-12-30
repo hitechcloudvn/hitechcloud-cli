@@ -14,7 +14,6 @@ Tải về: [PowerPoint](hitechcloud-cli-vi.pptx) · [PDF](hitechcloud-cli-vi.pd
 | --- | --- |
 | Bấm qua nhiều trang cho việc kiểm tra thường ngày | Một lệnh, kết quả dạng bảng, JSON hoặc YAML |
 | Script không biết vì sao lệnh gọi lỗi | Mã thoát phân biệt lỗi đăng nhập, không tìm thấy, giới hạn, mạng |
-| Script đổi nhầm DNS | Lệnh ghi tên miền và DNS cần --yes khi không có terminal |
 | Mỗi ứng dụng AI có một dạng tệp MCP riêng | mcp config biết 19 ứng dụng |
 
 ## CLI làm được những gì
