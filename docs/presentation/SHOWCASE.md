@@ -14,7 +14,6 @@ Download: [PowerPoint](hitechcloud-cli-en.pptx) · [PDF](hitechcloud-cli-en.pdf)
 | --- | --- |
 | Click through the portal for routine checks | One command, with table, JSON or YAML output |
 | A script cannot tell why a call failed | Exit codes separate login, not found, limit and network errors |
-| A script changes DNS by mistake | Domain and DNS writes need --yes outside a terminal |
 | Each AI app has its own MCP file format | mcp config knows 19 clients |
 
 ## What the CLI covers
