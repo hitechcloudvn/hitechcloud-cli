@@ -1,19 +1,18 @@
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="HiTechCloud CLI: Manage services, domains, DNS, invoices and tickets from your terminal"></p>
+
 # HiTechCloud CLI
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-cli/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/hitechcloudvn/hitechcloud-cli)](https://github.com/hitechcloudvn/hitechcloud-cli/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+**English** · [Tiếng Việt](README.vi.md)
 
-English | [Tiếng Việt](README.vi.md)
+`hitechcloud` is the official command line for HiTechCloud customers. It is a single static binary for Linux, macOS and Windows that works with your services, domains, DNS, invoices and tickets, calls any [User API](https://developers.hitechcloud.vn/user-api) endpoint, and writes the [MCP](https://developers.hitechcloud.vn/ket-noi-mcp) configuration for AI assistants. Full documentation: <https://developers.hitechcloud.vn/cli>.
 
-`hitechcloud` is the official command-line client for HiTechCloud customers. Manage your
-services, domains, DNS, invoices and support tickets from the terminal, call any
-[User API](https://developers.hitechcloud.vn/user-api) endpoint, and connect AI assistants
-to the [HiTechCloud MCP server](https://developers.hitechcloud.vn/ket-noi-mcp).
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/hitechcloud-cli-en.pptx), [PDF](docs/presentation/hitechcloud-cli-en.pdf)
 
-It is a single static binary for Linux, macOS and Windows (amd64 and arm64).
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="What the CLI covers: Account commands; Raw API calls; Profiles; Sandbox; MCP setup; AI Hub"></p>
 
-Full documentation: <https://developers.hitechcloud.vn/cli>
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Read settings → Confirm writes → Call the API → Print and exit"></p>
 
 ## Install
 
@@ -257,6 +256,10 @@ hitechcloud completion powershell | Out-String | Invoke-Expression
 
 ## Development
 
+[![CI](https://github.com/hitechcloudvn/hitechcloud-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-cli/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/hitechcloudvn/hitechcloud-cli)](https://github.com/hitechcloudvn/hitechcloud-cli/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 ```bash
 go test ./...
 go vet ./...
@@ -291,3 +294,7 @@ or passwords in issues; `--debug` output already masks them.
 ## License
 
 [MIT](LICENSE)
+
+## Project documents
+
+[License](LICENSE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
