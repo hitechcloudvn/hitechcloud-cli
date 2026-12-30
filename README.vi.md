@@ -1,19 +1,18 @@
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="HiTechCloud CLI: Quản lý dịch vụ, tên miền, DNS, hoá đơn và phiếu hỗ trợ từ terminal"></p>
+
 # HiTechCloud CLI
 
-[![CI](https://github.com/hitechcloudvn/hitechcloud-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-cli/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/hitechcloudvn/hitechcloud-cli)](https://github.com/hitechcloudvn/hitechcloud-cli/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[English](README.md) · **Tiếng Việt**
 
-[English](README.md) | Tiếng Việt
+`hitechcloud` là công cụ dòng lệnh chính thức cho khách hàng HiTechCloud. Chỉ một tệp chạy tĩnh cho Linux, macOS và Windows để làm việc với dịch vụ, tên miền, DNS, hoá đơn, phiếu hỗ trợ, gọi mọi endpoint [User API](https://developers.hitechcloud.vn/user-api) và ghi cấu hình [MCP](https://developers.hitechcloud.vn/ket-noi-mcp) cho trợ lý AI. Tài liệu đầy đủ: <https://developers.hitechcloud.vn/cli>.
 
-`hitechcloud` là công cụ dòng lệnh chính thức dành cho khách hàng HiTechCloud. Quản lý dịch
-vụ, tên miền, DNS, hoá đơn và phiếu hỗ trợ ngay trong terminal, gọi bất kỳ endpoint nào của
-[User API](https://developers.hitechcloud.vn/user-api), và kết nối trợ lý AI với
-[máy chủ MCP của HiTechCloud](https://developers.hitechcloud.vn/ket-noi-mcp).
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/hitechcloud-cli-vi.pptx), [PDF](docs/presentation/hitechcloud-cli-vi.pdf)
 
-Chỉ một tệp nhị phân tĩnh cho Linux, macOS và Windows (amd64 và arm64).
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="CLI làm được những gì: Lệnh tài khoản; Gọi API trực tiếp; Profile; Sandbox; Cấu hình MCP; AI Hub"></p>
 
-Tài liệu đầy đủ: <https://developers.hitechcloud.vn/cli>
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Đọc thiết lập → Xác nhận lệnh ghi → Gọi API → In và thoát"></p>
 
 ## Cài đặt
 
@@ -255,6 +254,10 @@ hitechcloud completion powershell | Out-String | Invoke-Expression
 
 ## Phát triển
 
+[![CI](https://github.com/hitechcloudvn/hitechcloud-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/hitechcloud-cli/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/hitechcloudvn/hitechcloud-cli)](https://github.com/hitechcloudvn/hitechcloud-cli/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 ```bash
 go test ./...
 go vet ./...
@@ -289,3 +292,7 @@ khẩu vào issue; đầu ra `--debug` đã tự che chúng.
 ## Giấy phép
 
 [MIT](LICENSE)
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
